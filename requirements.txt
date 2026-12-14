@@ -1,0 +1,12 @@
+monai==1.6.2
+torch==2.15.0
+SimpleITK==2.5.8
+highdicom==0.29.0
+pydicom==3.0.2
+idc-index==0.13.5
+lifelines==0.30.3
+pandas==2.3.3
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+nibabel==5.5.0

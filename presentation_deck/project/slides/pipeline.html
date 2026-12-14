@@ -1,0 +1,19 @@
+<section id="pipeline" data-transition="fade">
+<p class="eyebrow">Methods</p>
+<h2>An automated pipeline, from DICOM to survival</h2>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:48px">
+<div class="steps">
+<div class="step"><p class="n">01</p><h3>Download</h3><p>CT and expert contour from the Imaging Data Commons</p></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#B42D27"></x-shape>
+<div class="step"><p class="n">02</p><h3>Convert</h3><p>DICOM to NIfTI, keeping the scan geometry</p></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#B42D27"></x-shape>
+<div class="step"><p class="n">03</p><h3>Segment</h3><p>MONAI SegResNet finds the five lung lobes</p></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#B42D27"></x-shape>
+<div class="step"><p class="n">04</p><h3>Measure</h3><p>Tumour size, shape, density (HU) and lobe</p></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#B42D27"></x-shape>
+<div class="step"><p class="n">05</p><h3>Analyse</h3><p>Kaplan–Meier, log-rank and Cox models</p></div>
+</div>
+<p class="tools">Python · MONAI · SimpleITK · highdicom · lifelines · 3D Slicer for visual checks. All code runs on a laptop CPU.</p>
+</div>
+<aside>~50 s. Five steps, all scripted. We download the CT and the expert contour, convert them while keeping the exact geometry, and run a pre-trained MONAI whole-body model that outputs the five lung lobes. Then we measure the tumour: volume, surface, diameter, sphericity, density, and which lobe it sits in, using the lobes plus a 5 mm ring around the tumour. Finally, survival analysis with Kaplan–Meier curves and Cox regression.</aside>
+</section>

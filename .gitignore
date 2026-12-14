@@ -1,0 +1,24 @@
+# Python environment and IDE
+.venv/
+__pycache__/
+*.pyc
+.idea/
+
+# Model weights: downloaded by each user (see README)
+monai_models/**/models/*.pt
+monai_models/**/models/*.ts
+
+# Medical images / data never go to Git
+*.nii
+*.nii.gz
+*.dcm
+*.mrb
+nifti_patient/
+
+# Old pipeline version and local preview files
+run_patient.py
+presentation_deck/img/
+presentation_deck/preview.html
+
+# Image from the old (non-public) scan
+patient_presentation_slice.png
