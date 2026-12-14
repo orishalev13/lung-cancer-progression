@@ -1,4 +1,4 @@
-﻿"""Figures styled for the presentation (large fonts, slide background, no titles - the slide has them).
+"""Figures styled for the presentation (large fonts, slide background, no titles - the slide has them).
 Outputs in C:\\CT_Test\\out\\slides\\: forest_cox.png, km_volume_slide.png, km_location_slide.png
 Usage: python make_slide_figures.py   (run pilot_outcome.py and tumor_location.py first)
 """

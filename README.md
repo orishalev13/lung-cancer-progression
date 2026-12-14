@@ -37,7 +37,21 @@ Notes
 - Clinical data (survival time, death event, stage) is pulled automatically from IDC.
 - `run_patient.py` and `nifti_patient/fix_ct.py` are the old versions (wrong preprocessing / lost orientation); kept for reference.
 
-## 3D view in 3D Slicer
+## Working in 3D Slicer (recommended)
+Start Slicer with the project panel (PowerShell, in this folder):
+```powershell
+& "$env:LOCALAPPDATA\slicer.org\3D Slicer 5.12.4\Slicer.exe" --python-script slicer_lung.py LUNG1-001
+```
+A **Lung project** panel opens on the right. Slicer stays open.
+- **Load / show**: pick a processed patient → CT + 5 lobes + tumour, slices centred on the tumour.
+- **Add new patient**: type an ID that is not processed yet (e.g. `LUNG1-031`) → download, conversion and
+  lobe segmentation run in the background (~5–12 min); the patient loads automatically when ready.
+  The same from the command line: `.venv\Scripts\python.exe add_patient.py LUNG1-031`.
+- **Loaded in this session**: click a patient to switch between them.
+
+Screenshots for slides: `slicer_render.py` (see its docstring).
+
+## 3D view in 3D Slicer, by hand
 1. File → Add Data → choose `C:\CT_Test\nifti\LUNG1-001_ct.nii.gz`, `LUNG1-001_gtv.nii.gz`
    and `C:\CT_Test\out\LUNG1-001_lobes.nii.gz`. For the two masks tick **Show Options → LabelMap**.
 2. Segmentations module → Import/Export → import each labelmap as a segmentation.
